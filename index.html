@@ -14,6 +14,13 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>
+  // With ?embed in the address, show only the demo. The Hugging Face page uses this.
+  if (new URLSearchParams(location.search).has("embed")) {
+    document.documentElement.classList.add("embed");
+    document.head.append(Object.assign(document.createElement("base"), { target: "_blank" }));
+  }
+</script>
 </head>
 <body>
 <main>

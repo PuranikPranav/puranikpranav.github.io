@@ -87,6 +87,10 @@ th:last-child, td:last-child { padding-right: 0; text-align: end; }
 .about p + p, .about ul + p { margin-top: 18px; }
 .about ul { margin-top: 4px; padding-left: 20px; }
 
+/* Only the demo, for showing inside another page */
+.embed main { padding: 36px 24px 48px; }
+.embed section.row ~ section.row { display: none; }
+
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .row + .row { margin-top: 64px; }
