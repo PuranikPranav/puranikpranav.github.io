@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pranav Puranik</title>
+<meta name="description" content="Pranav Puranik trained a GPT-2 from scratch on 10 billion tokens. Start a sentence and see how it finishes it at four points in its training.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Pranav Puranik">
+<meta property="og:description" content="I trained a GPT-2 from scratch. Start a sentence and see how it finishes it at four points in its training.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://puranikpranav.github.io/">
+<meta property="og:image" content="https://puranikpranav.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header class="row">
+    <div>
+      <h1>Pranav Puranik</h1>
+      <nav aria-label="Links">
+        <a href="https://github.com/PuranikPranav">GitHub</a>
+        <a href="https://www.linkedin.com/in/pranav-puranik-b968aa194">LinkedIn</a>
+        <a href="mailto:puranikpranav131@gmail.com">Email</a>
+      </nav>
+    </div>
+    <div>
+      <p class="lead">I trained a GPT-2 from scratch on 10 billion tokens. Start a sentence, and see how the model finishes it at four points in its training.</p>
+      <form id="demo">
+        <label class="hidden" for="prompt">Start a sentence</label>
+        <textarea id="prompt" rows="1" maxlength="400" spellcheck="false" placeholder="Start a sentence" enterkeyhint="go">Hello, I'm a language model,</textarea>
+        <button id="go">Generate</button>
+        <div class="length">
+          <label for="length">Max tokens</label>
+          <input id="length" type="range" min="10" max="200" step="10" value="40">
+          <output id="length-value" for="length">40</output>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </header>
+
+  <section class="row">
+    <div>
+      <h2>Validation loss</h2>
+      <p>87% of the drop came in the first half billion tokens. The other nine and a half billion taught the model to make sense.</p>
+    </div>
+    <div>
+      <div id="curve">
+        <svg aria-hidden="true"></svg>
+        <fieldset><legend class="hidden">Show the model after reading this many tokens</legend></fieldset>
+      </div>
+      <p id="stage"></p>
+      <p id="passage"><span id="given"></span><span id="made"></span></p>
+      <p class="fine"><span id="origin"></span> This is a base model, so it continues your text instead of answering it.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <div>
+      <h2>HellaSwag</h2>
+      <p>The model reads the start of a scene and picks the right ending out of four. Guessing gets 25%.</p>
+    </div>
+    <div>
+      <p class="lead">Slightly ahead of OpenAI's GPT-2, on about a tenth of the tokens.</p>
+      <table>
+        <thead><tr><th>Model, 124M parameters</th><th>Training tokens</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>OpenAI's GPT-2</td><td>about 100 billion</td><td>29.45%</td></tr>
+          <tr class="mine"><td>My GPT-2</td><td>10 billion</td><td>30.51%</td></tr>
+          <tr><td>OpenAI's GPT-3, smallest size</td><td>300 billion</td><td>33.7%</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">OpenAI never published GPT-2's token count, so that one is <a href="https://github.com/karpathy/llm.c/discussions/677">Andrej Karpathy's estimate</a>. GPT-3's comes from <a href="https://arxiv.org/abs/2005.14165">its paper</a>.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>About</h2>
+    <div class="about">
+      <p>I'm a graduate student at Purdue University, teaching myself to build and train large language models from scratch: pretraining, distributed training, and evaluation. This one follows <a href="https://www.youtube.com/watch?v=l8pRSuU81PU">Andrej Karpathy's GPT-2 lecture</a>, and <a href="https://github.com/PuranikPranav/gpt2-from-scratch">the code is on GitHub</a>.</p>
+      <p>What I plan to do next:</p>
+      <ul>
+        <li>Post-train this model</li>
+        <li>Make its inference faster</li>
+        <li>Run experiments on the base model</li>
+      </ul>
+      <p>I'm looking for opportunities in language modeling: pretraining, post-training, research engineering, or any role on your team where I might be a fit. I'm 26, and I have the same curiosity and desire to learn as someone fresh out of college.</p>
+      <p>You can reach me at <a href="mailto:puranikpranav131@gmail.com">puranikpranav131@gmail.com</a>.</p>
+      <p>Thank you for reading about my work. If any of it made you curious, I'd love to hear from you.</p>
+    </div>
+  </section>
+
+</main>
+<script src="config.js"></script>
+<script src="run.js"></script>
+<script src="curve.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

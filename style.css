@@ -1,0 +1,106 @@
+@font-face { font-family: Jost; src: url(fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+
+/* Each colour has a day value and a night value. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #1b1b1b);
+  --ink: light-dark(#1b1b1b, #f1f1f1);
+  --soft: light-dark(#696969, #a6a6a6);
+  --line: light-dark(#dcdcdc, #434343);
+  --accent: light-dark(#2743e3, #9aabff);
+  --model: Literata, Georgia, serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 Jost, "Century Gothic", "Trebuchet MS", sans-serif; }
+h1, h2, p, ul, table, fieldset { margin: 0; padding: 0; border: 0; }
+h1 { font-size: 34px; font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+h2 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+a { color: inherit; text-decoration-color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* One grid for the whole page: a title on the left, its content on the right */
+main { max-width: 1112px; margin: 0 auto; padding: clamp(36px, 8vh, 80px) 24px 112px; }
+.row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px 64px; }
+.row + .row { margin-top: 84px; }
+.row > div:first-child p { margin-top: 6px; color: var(--soft); font-size: 17px; line-height: 1.5; }
+header.row + .row { margin-top: 60px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; }
+.lead { font-size: 25px; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+header .lead { margin-top: -2px; }
+.fine { margin-top: 18px; color: var(--soft); font-size: 16px; text-wrap: pretty; }
+
+/* The prompt */
+form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: end; margin-top: 30px; }
+textarea { field-sizing: content; width: 100%; min-height: 50px; max-height: 190px; padding: 6px 0 8px; resize: none; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: inherit; font: 400 22px/35px var(--model); }
+textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 1px var(--accent); }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+#go { min-width: 118px; height: 50px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--ink); color: var(--ground); font: 500 18px/1 Jost, sans-serif; cursor: pointer; }
+#go:hover { background: var(--accent); }
+.length { display: flex; align-items: center; gap: 12px; color: var(--soft); }
+output { min-width: 3ch; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type="range"] { appearance: none; width: 150px; height: 44px; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type="range"]::-moz-range-track { height: 1px; background: var(--ink); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -7.5px; border-radius: 50%; background: var(--ink); }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--ink); }
+#status { position: absolute; top: 100%; font-size: 16px; line-height: 1.35; text-wrap: pretty; } /* In the gap, so nothing moves */
+
+/* The loss curve, with a point to pick for every checkpoint */
+#curve { position: relative; height: 232px; }
+#curve svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#curve .line { fill: none; stroke: var(--line); stroke-width: 2; }
+#curve .read { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+#curve .dot { fill: var(--accent); }
+#curve text { font: 500 16px Jost, sans-serif; fill: var(--ink); font-variant-numeric: tabular-nums; }
+#curve text.start { font-weight: 400; fill: var(--soft); }
+#curve label { position: absolute; bottom: 0; display: flex; align-items: flex-end; justify-content: center; width: 48px; margin-left: -24px; color: var(--soft); font-size: 16px; line-height: 28px; font-variant-numeric: tabular-nums; cursor: pointer; }
+#curve label::before { content: ""; position: absolute; box-sizing: border-box; top: -6px; left: 18px; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--ground); }
+#curve label::after { content: ""; position: absolute; top: 9px; bottom: 32px; left: 23.5px; border-left: 1px solid var(--line); }
+#curve label:has(:checked)::before { opacity: 0; } /* The moving dot covers it */
+#curve label:hover { color: var(--ink); }
+#curve label:has(:checked) { color: var(--ink); font-weight: 600; }
+#curve label:has(:disabled) { opacity: .45; cursor: default; }
+#curve label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#curve label input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* What the model wrote */
+#stage { margin-top: 24px; color: var(--soft); }
+#passage { margin-top: 4px; font: 400 24px/1.5 var(--model); overflow-wrap: break-word; white-space: pre-line; }
+#given { color: var(--soft); }
+#passage.writing::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -.17em; background: var(--accent); }
+
+/* HellaSwag */
+table { width: 100%; margin-top: 22px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); text-align: start; vertical-align: baseline; }
+th { color: var(--soft); font-size: 16px; font-weight: 400; }
+th:last-child, td:last-child { padding-right: 0; text-align: end; }
+.mine td { color: var(--accent); font-weight: 600; }
+
+.about { max-width: 64ch; margin-top: -2px; text-wrap: pretty; }
+.about p + p, .about ul + p { margin-top: 18px; }
+.about ul { margin-top: 4px; padding-left: 20px; }
+
+@media (max-width: 860px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .row + .row { margin-top: 64px; }
+}
+@media (max-width: 560px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+  #go { width: 100%; order: 1; }
+  #status { margin-top: 10px; }
+  header.row + .row { margin-top: 92px; }
+  .lead { font-size: 22px; }
+  #passage { font-size: 21px; }
+  #curve label { font-size: 15px; }
+  table { font-size: 16px; }
+  th, td { padding-right: 10px; }
+  th { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
