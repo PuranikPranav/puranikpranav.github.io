@@ -41,8 +41,8 @@ form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 
 textarea { field-sizing: content; width: 100%; min-height: 50px; max-height: 190px; padding: 6px 0 8px; resize: none; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; color: inherit; font: 400 22px/35px var(--model); }
 textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 1px var(--accent); }
 textarea::placeholder { color: var(--soft); opacity: 1; }
-#go, #classify { min-width: 118px; height: 50px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--ink); color: var(--ground); font: 500 18px/1 Jost, sans-serif; cursor: pointer; }
-#go:hover, #classify:enabled:hover { background: var(--accent); }
+#go { min-width: 118px; height: 50px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--ink); color: var(--ground); font: 500 18px/1 Jost, sans-serif; cursor: pointer; }
+#go:hover { background: var(--accent); }
 .length { display: flex; align-items: center; gap: 12px; color: var(--soft); }
 output { min-width: 3ch; color: var(--ink); font-variant-numeric: tabular-nums; }
 input[type="range"] { appearance: none; width: 150px; height: 44px; margin: 0; background: none; cursor: pointer; }
@@ -82,29 +82,6 @@ th, td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); text-a
 th { color: var(--soft); font-size: 16px; font-weight: 400; }
 th:last-child, td:last-child { padding-right: 0; text-align: end; }
 .mine td { color: var(--accent); font-weight: 600; }
-
-/* Spam classification */
-#spam[hidden] { display: none; }
-#spam { scroll-margin-top: 36px; }
-#spam-form { margin-top: 20px; gap: 12px 20px; align-items: center; }
-#spam-form > :is(label, textarea, p, #verdict) { grid-column: 1 / -1; }
-#message { field-sizing: fixed; font-size: 19px; line-height: 1.5; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; resize: vertical; min-height: 112px; max-height: 350px; }
-#message:focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.examples { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; color: var(--soft); }
-.examples button { padding: 6px 0; color: var(--ink); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .22em; }
-.examples button:hover, #verdict strong { color: var(--accent); }
-#classify:disabled { opacity: .55; cursor: default; }
-#privacy { margin: 0; }
-#sample-confirm { font-size: 16px; cursor: pointer; }
-#fictional { width: 18px; height: 18px; margin: 0 6px 0 0; vertical-align: middle; accent-color: var(--accent); }
-#verdict { font-variant-numeric: tabular-nums; }
-#verdict:not(:empty) { padding-top: 14px; border-top: 1px solid var(--line); }
-#verdict strong { font-size: 24px; font-weight: 600; margin-right: 16px; }
-#verdict .fine { margin-top: 4px; }
-@media (max-width: 560px) {
-  .examples { gap: 2px 14px; }
-  .examples span { flex-basis: 100%; }
-}
 
 /* Narrated walkthrough */
 #inside-gpt { scroll-margin-top: 36px; }
