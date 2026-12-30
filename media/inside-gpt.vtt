@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00.000 --> 00:03.100
+On a clear day, the sky is…
+
+00:03.350 --> 00:06.950
+Now change day to night.
+Did your answer change?
+
+00:07.200 --> 00:11.900
+GPT-2 breaks each sentence
+into pieces called tokens.
+
+00:12.100 --> 00:15.750
+Notice how all four sentences
+end with the same one.
+
+00:16.000 --> 00:19.750
+Its number, 318, gives us the green arrow.
+
+00:20.000 --> 00:22.450
+The purple arrow gives its position.
+
+00:22.550 --> 00:23.700
+Add them.
+
+00:23.750 --> 00:26.350
+Same token, same position.
+
+00:26.500 --> 00:28.550
+So all four arrows still match.
+
+00:28.640 --> 00:31.950
+Each arrow is a vector, a list of numbers.
+
+00:32.000 --> 00:35.150
+Layer normalization centers them
+and spreads them out.
+
+00:35.200 --> 00:40.150
+Each of these 768 numbers
+then gets a learned adjustment.
+
+00:40.300 --> 00:42.800
+But where does context come in?
+
+00:42.900 --> 00:47.150
+Think of a query as a question
+and a key as a label.
+
+00:47.250 --> 00:51.100
+The better the match, the more
+that token shares its value.
+
+00:51.300 --> 00:53.300
+Now look at this attention grid.
+
+00:53.450 --> 00:57.100
+The crosses keep each token
+from peeking ahead.
+
+00:57.250 --> 00:59.680
+But the word “is” comes last.
+
+00:59.750 --> 01:01.600
+It can see the whole sentence.
+
+01:02.250 --> 01:03.650
+See that big dot?
+
+01:03.730 --> 01:06.300
+“Sky” gets about a quarter of the weight.
+
+01:06.580 --> 01:09.950
+Those weights tell us how to blend
+the eight values.
+
+01:10.350 --> 01:12.700
+That’s just one way to read the sentence.
+
+01:13.000 --> 01:15.550
+Twelve attention heads do this in parallel.
+
+01:16.170 --> 01:19.350
+Their answers get mixed and added
+to the original vector.
+
+01:20.200 --> 01:22.050
+Attention lets tokens talk.
+
+01:22.180 --> 01:25.400
+Then each token expands into
+four times as many numbers.
+
+01:25.550 --> 01:29.150
+As each token works alone,
+negative inputs soften.
+
+01:29.350 --> 01:33.100
+The vector shrinks back down,
+and we add it back in.
+
+01:33.250 --> 01:35.150
+That’s one transformer block.
+
+01:35.700 --> 01:40.900
+This model stacks twelve of them,
+each with its own learned weights.
+
+01:41.250 --> 01:43.050
+Remember day and night?
+
+01:43.400 --> 01:46.200
+That rising line shows how far apart
+
+01:46.200 --> 01:48.900
+the two vectors for “is” have moved.
+
+01:49.050 --> 01:53.800
+After one last normalization, the model
+scores every possible next token.
+
+01:54.060 --> 01:56.970
+Keep just the last position
+in each sentence.
+
+01:57.100 --> 02:00.100
+Softmax turns those scores
+into probabilities.
+
+02:00.200 --> 02:04.000
+Picture a wheel with the 50
+most likely tokens.
+
+02:04.250 --> 02:07.300
+The bigger the slice, the better the odds.
+
+02:07.750 --> 02:12.300
+“Clear” is the favorite, but this time,
+we landed on “blue.”
+
+02:13.350 --> 02:16.000
+That was only the third most likely choice.
+
+02:16.150 --> 02:19.950
+Blue, dark, yellow, red.
+
+02:20.050 --> 02:23.000
+Each new token joins the sentence
+it came from.
+
+02:23.580 --> 02:25.100
+Now watch the second row.
+
+02:25.230 --> 02:28.200
+After “dark,” the model picks “and,”
+
+02:28.480 --> 02:30.950
+and then “gloomy.”
+
+02:31.530 --> 02:34.900
+Each prediction becomes part
+of the next question.

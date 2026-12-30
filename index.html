@@ -32,6 +32,7 @@
         <a href="https://github.com/PuranikPranav">GitHub</a>
         <a href="https://www.linkedin.com/in/pranav-puranik-b968aa194">LinkedIn</a>
         <a href="mailto:puranikpranav131@gmail.com">Email</a>
+        <a class="watch" href="#inside-gpt">Watch the video (2:35)</a>
       </nav>
     </div>
     <div>
@@ -85,16 +86,46 @@
     </div>
   </section>
 
+  <section class="row" id="inside-gpt" aria-labelledby="video-heading">
+    <div>
+      <h2 id="video-heading">Inside GPT-2</h2>
+      <p>“On a clear day, the sky is…”</p>
+      <p>What changes if you swap “day” for “night”? Follow both sentences through all 12 layers of my model to see how it picks the next token.</p>
+      <p class="duration">2:35 · Narrated · English captions</p>
+    </div>
+    <video controls playsinline preload="none" width="1080" height="1080"
+           aria-label="Inside GPT-2, from a sentence to the next token"
+           poster="media/inside-gpt.jpg">
+      <source src="media/InsideGPT-Narrated.mp4" type="video/mp4">
+      <track kind="captions" src="media/inside-gpt.vtt" srclang="en" label="English">
+      <a href="media/InsideGPT-Narrated.mp4">Watch Inside GPT-2</a>
+    </video>
+  </section>
+
+  <section class="row">
+    <h2>What I've done so far</h2>
+    <div class="about">
+      <p><strong>Pretraining.</strong> I built a 124M-parameter GPT-2 from scratch in PyTorch and trained it on 10 billion tokens from FineWeb-Edu across two A100 GPUs. The demo above uses this base model.</p>
+      <p><strong>Spam classification.</strong> I added a classification head and fine-tuned the model to tell spam from legitimate text messages. I kept most of the pretrained weights frozen.</p>
+      <p><strong>Instruction tuning.</strong> I started again from the same base model and used LoRA to fine-tune it on Alpaca instructions and responses. I computed the loss only on the response tokens.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>What I plan to do next</h2>
+    <ul class="plans">
+      <li>Use retrieval-augmented generation (RAG) to answer questions about documents and cite the exact passages behind each answer.</li>
+      <li>Compare keyword search with embedding-based search and test whether reranking brings the most relevant passages to the top.</li>
+      <li>Check whether each answer is supported by the passages it cites.</li>
+      <li>Serve a language model with vLLM and measure latency and throughput as more people ask questions at once.</li>
+      <li>Keep experimenting with my base GPT-2 to see how much faster I can make it generate text.</li>
+    </ul>
+  </section>
+
   <section class="row">
     <h2>About</h2>
     <div class="about">
       <p>I'm a graduate student at Purdue University, teaching myself to build and train large language models from scratch: pretraining, distributed training, and evaluation. This one follows <a href="https://www.youtube.com/watch?v=l8pRSuU81PU">Andrej Karpathy's GPT-2 lecture</a>, and <a href="https://github.com/PuranikPranav/gpt2-from-scratch">the code is on GitHub</a>.</p>
-      <p>What I plan to do next:</p>
-      <ul>
-        <li>Post-train this model</li>
-        <li>Make its inference faster</li>
-        <li>Run experiments on the base model</li>
-      </ul>
       <p>I'm looking for opportunities in language modeling: pretraining, post-training, research engineering, or any role on your team where I might be a fit.</p>
       <p>You can reach me at <a href="mailto:puranikpranav131@gmail.com">puranikpranav131@gmail.com</a>.</p>
       <p>Thank you for reading about my work. If any of it made you curious, I'd love to hear from you.</p>

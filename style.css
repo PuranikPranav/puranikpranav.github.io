@@ -83,13 +83,20 @@ th { color: var(--soft); font-size: 16px; font-weight: 400; }
 th:last-child, td:last-child { padding-right: 0; text-align: end; }
 .mine td { color: var(--accent); font-weight: 600; }
 
-.about { max-width: 64ch; margin-top: -2px; text-wrap: pretty; }
-.about p + p, .about ul + p { margin-top: 18px; }
-.about ul { margin-top: 4px; padding-left: 20px; }
+/* Narrated walkthrough */
+#inside-gpt { scroll-margin-top: 36px; }
+#inside-gpt .duration { margin-top: 16px; font-size: 16px; }
+video { display: block; width: min(100%, 640px, 84svh); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 4px; background: #06111f; }
+
+.about, .plans { max-width: 64ch; margin-top: -2px; text-wrap: pretty; }
+.about p + p { margin-top: 18px; }
+.about strong { font-weight: 600; }
+.plans { padding-left: 20px; }
+.plans li + li { margin-top: 10px; }
 
 /* Only the demo, for showing inside another page */
 .embed main { padding: 36px 24px 48px; }
-.embed section.row ~ section.row { display: none; }
+.embed .watch, .embed section.row ~ section.row { display: none; }
 
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
