@@ -1,17 +1,30 @@
 "use strict";
 
-if (window.SITE?.spamApi && !document.documentElement.classList.contains("embed")) {
+if (window.SITE?.sampleApi && !document.documentElement.classList.contains("embed")) {
   const byId = id => document.getElementById(id);
   const message = byId("message");
   const submit = byId("classify");
   const result = byId("verdict");
+  const confirm = byId("fictional");
+  const prize = "Congratulations! You won a $1,000 gift card. Claim your prize now before the offer expires!";
+  const meeting = "Hi Sam, can we move our meeting to Thursday at 2? I'll bring the updated draft. Thanks!";
   let pending;
+
+  // A guard against accidentally pasting contact information, not a PII detector.
+  const hasContact = () => /@|(?:\d[ .()+-]*){7}/.test(message.value);
+  const custom = () => !!message.value.trim() && ![prize, meeting].includes(message.value);
+  function ready() {
+    return message.value.trim() && !hasContact() && (!custom() || confirm.checked);
+  }
 
   function reset() {
     pending?.abort();
     pending = null;
     result.replaceChildren();
-    submit.disabled = !message.value.trim();
+    confirm.checked = false;
+    byId("sample-confirm").hidden = !custom() || hasContact();
+    if (hasContact()) result.textContent = "Remove email addresses, phone numbers and long numbers before trying this sample.";
+    submit.disabled = !ready();
     submit.textContent = "Classify";
   }
 
@@ -21,21 +34,25 @@ if (window.SITE?.spamApi && !document.documentElement.classList.contains("embed"
     message.focus();
   }
 
-  byId("prize").onclick = () => fill("Congratulations! You won a $1,000 gift card. Claim your prize now before the offer expires!");
-  byId("meeting").onclick = () => fill("Hi Sam, can we move our meeting to Thursday at 2? I'll bring the updated draft. Thanks!");
+  byId("prize").onclick = () => fill(prize);
+  byId("meeting").onclick = () => fill(meeting);
+  confirm.onchange = () => {
+    if (!confirm.checked) reset();
+    else submit.disabled = !ready() || !!pending;
+  };
   byId("clear-message").onclick = () => fill("");
   message.oninput = reset;
 
   byId("spam-form").onsubmit = async event => {
     event.preventDefault();
-    if (pending || !message.value.trim()) return;
+    if (pending || !ready()) return;
     const request = pending = new AbortController();
     const timeout = setTimeout(() => request.abort(), 90000);
     submit.disabled = true;
     submit.textContent = "Checking…";
     result.textContent = "Running GPT-2. The first request may take a moment.";
     try {
-      const response = await fetch(window.SITE?.spamApi + "/classify", {
+      const response = await fetch(window.SITE?.sampleApi + "/classify", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: message.value }), signal: request.signal,
         cache: "no-store", credentials: "omit", redirect: "error"
@@ -52,7 +69,7 @@ if (window.SITE?.spamApi && !document.documentElement.classList.contains("embed"
       if (truncated) {
         const note = document.createElement("p");
         note.className = "fine";
-        note.textContent = "Your message was longer than 128 tokens. The model scored only the beginning.";
+        note.textContent = "The sample was longer than 128 tokens. The model scored only the beginning.";
         result.append(note);
       }
     } catch {
@@ -61,7 +78,7 @@ if (window.SITE?.spamApi && !document.documentElement.classList.contains("embed"
       clearTimeout(timeout);
       if (pending === request) {
         pending = null;
-        submit.disabled = false;
+        submit.disabled = !ready();
         submit.textContent = "Classify";
       }
     }

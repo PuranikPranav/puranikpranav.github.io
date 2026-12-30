@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>
   // With ?embed in the address, show only the demo. The Hugging Face page uses this.
   if (new URLSearchParams(location.search).has("embed")) {
@@ -91,14 +91,16 @@
     <div>
       <h2 id="spam-heading">Spam classifier</h2>
       <p>I fine-tuned the last block of my GPT-2 and added a classifier to distinguish spam from ordinary text messages.</p>
-      <p>It learned from SMS messages, so it may be less reliable on email.</p>
+      <p>I trained it on SMS messages. It may be less reliable on longer email samples.</p>
     </div>
     <div>
-      <p class="lead">Would my model flag this as spam?</p>
+      <p class="lead">Would my model flag this sample as spam?</p>
       <form id="spam-form" autocomplete="off">
-        <label for="message">Paste an email or a text message</label>
-        <textarea id="message" rows="4" maxlength="12000" spellcheck="false" autocorrect="off"
-                  aria-describedby="privacy" placeholder="Type a message or try an example below…"></textarea>
+        <label for="message">Write or paste a fictional message</label>
+        <textarea id="message" rows="4" maxlength="3000" spellcheck="false" autocorrect="off"
+                  aria-describedby="privacy" placeholder="Try a made-up offer or a meeting request…"></textarea>
+        <p id="privacy" class="fine">Use made-up text only. Don’t paste real emails or personal details. Clicking Classify sends the sample to my model on Modal. It scores the first 128 tokens.</p>
+        <label id="sample-confirm" hidden><input type="checkbox" id="fictional"> This is a fictional sample with no private information.</label>
         <div class="examples">
           <span>Try an example</span>
           <button type="button" id="prize">Prize offer</button>
@@ -106,7 +108,6 @@
           <button type="button" id="clear-message">Clear</button>
         </div>
         <button id="classify" type="submit" disabled>Classify</button>
-        <p id="privacy" class="fine">Remove private details before you click Classify. Your text goes to my model on Modal, which reads the first 128 tokens.</p>
         <div id="verdict" role="status" aria-atomic="true"></div>
       </form>
     </div>
@@ -161,10 +162,10 @@
   </section>
 
 </main>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="run.js"></script>
 <script src="curve.js"></script>
 <script src="demo.js"></script>
-<script src="spam.js"></script>
+<script src="spam.js?v=2"></script>
 </body>
 </html>

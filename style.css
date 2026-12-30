@@ -95,6 +95,8 @@ th:last-child, td:last-child { padding-right: 0; text-align: end; }
 .examples button:hover, #verdict strong { color: var(--accent); }
 #classify:disabled { opacity: .55; cursor: default; }
 #privacy { margin: 0; }
+#sample-confirm { font-size: 16px; cursor: pointer; }
+#fictional { width: 18px; height: 18px; margin: 0 6px 0 0; vertical-align: middle; accent-color: var(--accent); }
 #verdict { font-variant-numeric: tabular-nums; }
 #verdict:not(:empty) { padding-top: 14px; border-top: 1px solid var(--line); }
 #verdict strong { font-size: 24px; font-weight: 600; margin-right: 16px; }
