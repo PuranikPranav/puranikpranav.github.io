@@ -32,6 +32,7 @@
         <a href="https://github.com/PuranikPranav">GitHub</a>
         <a href="https://www.linkedin.com/in/pranav-puranik-b968aa194">LinkedIn</a>
         <a href="mailto:puranikpranav131@gmail.com">Email</a>
+        <a class="watch" id="spam-link" href="#spam" hidden>Try the spam classifier</a>
         <a class="watch" href="#inside-gpt">Watch the video (2:35)</a>
       </nav>
     </div>
@@ -83,6 +84,31 @@
         </tbody>
       </table>
       <p class="fine">OpenAI never published GPT-2's token count, so that one is <a href="https://github.com/karpathy/llm.c/discussions/677">Andrej Karpathy's estimate</a>. GPT-3's comes from <a href="https://arxiv.org/abs/2005.14165">its paper</a>.</p>
+    </div>
+  </section>
+
+  <section class="row" id="spam" aria-labelledby="spam-heading" hidden>
+    <div>
+      <h2 id="spam-heading">Spam classifier</h2>
+      <p>I fine-tuned the last block of my GPT-2 and added a classifier to distinguish spam from ordinary text messages.</p>
+      <p>It learned from SMS messages, so it may be less reliable on email.</p>
+    </div>
+    <div>
+      <p class="lead">Would my model flag this as spam?</p>
+      <form id="spam-form" autocomplete="off">
+        <label for="message">Paste an email or a text message</label>
+        <textarea id="message" rows="4" maxlength="12000" spellcheck="false" autocorrect="off"
+                  aria-describedby="privacy" placeholder="Type a message or try an example below…"></textarea>
+        <div class="examples">
+          <span>Try an example</span>
+          <button type="button" id="prize">Prize offer</button>
+          <button type="button" id="meeting">Meeting request</button>
+          <button type="button" id="clear-message">Clear</button>
+        </div>
+        <button id="classify" type="submit" disabled>Classify</button>
+        <p id="privacy" class="fine">Remove private details before you click Classify. Your text goes to my model on Modal, which reads the first 128 tokens.</p>
+        <div id="verdict" role="status" aria-atomic="true"></div>
+      </form>
     </div>
   </section>
 
@@ -139,5 +165,6 @@
 <script src="run.js"></script>
 <script src="curve.js"></script>
 <script src="demo.js"></script>
+<script src="spam.js"></script>
 </body>
 </html>
